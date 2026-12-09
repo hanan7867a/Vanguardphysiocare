@@ -601,3 +601,6 @@ html:not([data-theme="light"]) .show-light { display: none !important; }
   .header-inner { gap: 12px; }
   .theme-toggle { width: 46px; height: 46px; border-radius: 12px; }
 }
+
+.section-fee { padding-top: 8px; padding-bottom: 8px; }
+.section-fee .fee-card { margin-top: 0; }

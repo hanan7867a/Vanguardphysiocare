@@ -331,16 +331,6 @@ export default function HomePage() {
                 Dr. Ahsan Ul Haq, Doctor of Physical Therapy, in the comfort
                 of your home.
               </p>
-              <div className="hero-price">
-                <div className="hero-price-main">
-                  <span className="icon-badge"><Icon name="tag" /></span>
-                  <span>
-                    <small>Home session fee</small>
-                    <strong>Rs. 3,000 <span>/ session</span></strong>
-                  </span>
-                </div>
-                <p className="hero-price-note"><Icon name="pin" /> Home visits in selected areas of Lahore</p>
-              </div>
             </div>
 
             <ul className="hero-cards">
@@ -440,6 +430,23 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* 3b. Session fee */}
+        <section className="section section-fee" id="fee" aria-label="Session fee">
+          <div className="container">
+            <div className="fee-card">
+              <div>
+                <p className="fee-label">Session fee</p>
+                <h3>Know the fee <span className="accent">before you book.</span></h3>
+                <p className="fee-sub">Home physiotherapy session fee · Home visits in selected areas of Lahore</p>
+              </div>
+              <div className="fee-price">
+                <strong>Rs. 3,000</strong>
+                <span>per session</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 4. Therapy plan */}
         <section className="section section-alt" id="therapy-plan">
           <div className="container plan-grid">
@@ -492,18 +499,6 @@ export default function HomePage() {
                 mobility-limited patients. Contact us to check whether your
                 address can be covered.
               </p>
-
-              <div className="fee-card">
-                <div>
-                  <p className="fee-label">Session fee</p>
-                  <h3>Know the fee <span className="accent">before you book.</span></h3>
-                  <p className="fee-sub">Home physiotherapy session fee</p>
-                </div>
-                <div className="fee-price">
-                  <strong>Rs. 3,000</strong>
-                  <span>per session</span>
-                </div>
-              </div>
             </div>
 
             <div className="areas-panel">
