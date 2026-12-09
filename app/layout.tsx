@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
-import { siteUrl } from "./site";
+import { siteName, siteUrl } from "./site";
+import { SiteFooter, SiteHeader, StickyCtas } from "./components/chrome";
 import "./globals.css";
 
 // Self-hosted at build time: no render-blocking request to Google Fonts
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-body" });
 const headingFont = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
-const title = "Physiotherapist in Lahore | Home Physiotherapy by Dr. Ahsan Ul Haq (DPT)";
+// Fallbacks only: every page sets its own title, description and canonical through pageMetadata() in app/lib/seo.ts.
+const title = `Home Physiotherapist in Lahore | ${siteName}`;
 const description =
-  "Looking for a physiotherapist in Lahore? Dr. Ahsan Ul Haq (DPT) provides physiotherapy at home in Model Town, Johar Town, Gulberg, Township, Iqbal Town and nearby areas — back pain, neck pain, sciatica, stroke, ACL and post-operative rehab. Rs. 3,000 per session.";
+  "Home physiotherapist in Lahore: Dr. Ahsan Ul Haq (DPT) treats back pain, stroke, post-surgery and ACL rehab at your home. Rs. 3,000. Book on WhatsApp.";
 
 // Dark is the default on every new visit. A Light choice lasts only for the current visit (sessionStorage);
 // any old saved choice from localStorage is cleared. Runs before paint so there is no flash.
@@ -17,35 +19,13 @@ const themeScript = `(function(){var t='dark';try{localStorage.removeItem('theme
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: "%s | Dr. Ahsan Ul Haq" },
+  title: { default: title, template: `%s | ${siteName}` },
   description,
-  keywords: [
-    "physiotherapist in Lahore",
-    "physiotherapy Lahore",
-    "best physiotherapist Lahore",
-    "home physiotherapy Lahore",
-    "physiotherapist at home Lahore",
-    "physiotherapy home visit Lahore",
-    "Dr. Ahsan Ul Haq",
-    "DPT physiotherapist Lahore",
-    "back pain physiotherapy Lahore",
-    "neck pain physiotherapy",
-    "frozen shoulder physiotherapy",
-    "stroke rehabilitation Lahore",
-    "cerebral palsy physiotherapy",
-    "post-operative rehabilitation",
-    "sciatica physiotherapy",
-    "ACL rehabilitation Lahore",
-    "physiotherapy Johar Town",
-    "physiotherapy Model Town",
-    "physiotherapy Gulberg"
-  ],
-  alternates: { canonical: "/" },
+  // Each page sets its own canonical URL and Open Graph URL through pageMetadata() in app/lib/seo.ts.
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: "/",
-    siteName: "Dr. Ahsan Ul Haq — Home Physiotherapy",
+    siteName,
     title,
     description,
     images: [
@@ -77,7 +57,12 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
+        <StickyCtas />
+      </body>
     </html>
   );
 }

@@ -604,3 +604,113 @@ html:not([data-theme="light"]) .show-light { display: none !important; }
 
 .section-fee { padding-top: 8px; padding-bottom: 8px; }
 .section-fee .fee-card { margin-top: 0; }
+
+/* ---------- Multi-page additions (same tokens as above) ---------- */
+.desktop-nav a[aria-current="page"], .menu-panel a[aria-current="page"] { color: var(--accent); }
+.inline-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* Home: area names are links to their own pages */
+.areas-list li { padding: 0; }
+.areas-list a { width: 100%; display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-radius: 12px; transition: color .2s, background .2s; }
+.areas-list a:hover { color: var(--accent); background: var(--accent-soft); }
+
+/* Inner-page hero */
+.page-hero {
+  position: relative; overflow: hidden; isolation: isolate; padding: 40px 0 64px;
+  background: radial-gradient(120% 90% at 0% 0%, var(--hero-glow-bg) 0%, var(--bg) 55%);
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="light"] .page-hero { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+.page-hero h1 { max-width: 20ch; font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; }
+.page-hero .hero-intro { max-width: 640px; }
+.breadcrumbs ol { margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.breadcrumbs li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
+.breadcrumbs a { color: var(--soft); transition: color .2s; }
+.breadcrumbs a:hover { color: var(--accent); }
+.breadcrumbs [aria-current] { color: var(--accent); }
+
+/* Long-form content + sticky booking aside */
+.content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
+.content-aside { position: sticky; top: calc(var(--header) + 24px); display: grid; gap: 22px; }
+.prose { max-width: 760px; }
+.prose > section + section { margin-top: 48px; }
+.section .prose h2 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.8px; margin-bottom: 16px; }
+.prose h3 { margin: 26px 0 8px; font-size: 19px; line-height: 1.35; }
+.prose h2 a, .prose h3 a { color: inherit; transition: color .2s; }
+.prose h2 a:hover, .prose h3 a:hover { color: var(--accent); }
+.prose p, .prose li { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.prose p { margin: 0 0 16px; }
+.prose strong { color: var(--soft); }
+.prose p a:not(.text-link), .prose li a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose > section > ul:not([class]) { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.prose > section > ul:not([class]) li { position: relative; padding-left: 26px; }
+.prose > section > ul:not([class]) li::before {
+  content: ""; position: absolute; left: 4px; top: .72em; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.prose .steps { margin: 18px 0 20px; }
+.prose .step h3 { margin: 0 0 4px; font-size: 17px; }
+.prose .step p { margin: 0; font-size: 15px; }
+.prose .faq-list { margin-top: 8px; }
+.prose .faq-item h3 { margin: 0; font-size: 16px; }
+.prose .faq-item p { margin: 0; }
+.prose-figure { margin: 0 0 40px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); }
+.prose-figure img { width: 100%; height: auto; display: block; }
+.prose-portrait { max-width: 360px; }
+.fee-card-inline { margin: 0 0 20px; }
+
+.aside-card { padding: 24px; display: grid; gap: 12px; background: var(--card); border: 1px solid var(--accent-line); border-radius: var(--radius); }
+.aside-card .fee-label { margin: 0; }
+.aside-price { margin: 0; color: var(--soft); font-size: 14px; }
+.aside-price strong { color: var(--heading); font: 800 32px/1.1 var(--font-heading), sans-serif; letter-spacing: -1px; }
+.aside-note { margin: 0 0 6px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.aside-card .text-link { justify-self: center; }
+.link-block .footer-title { margin-bottom: 10px; }
+.link-cards, .service-links, .area-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.link-card, .service-links a {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, background .2s;
+}
+.link-card:hover, .service-links a:hover { border-color: var(--accent-line); background: var(--card-hover); }
+.link-card > span:nth-child(2), .service-links a > span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.link-card strong, .service-links strong { color: var(--heading); font: 700 15px/1.35 var(--font-heading), sans-serif; }
+.link-card small, .service-links small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.link-card .icon-badge { width: 38px; height: 38px; border-radius: 12px; }
+.link-card .icon-badge .icon { width: 18px; height: 18px; }
+.link-card-arrow { width: 16px; height: 16px; color: var(--accent); }
+.service-links a > .icon { color: var(--accent); }
+.area-links { margin-bottom: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.area-links a {
+  display: flex; align-items: center; gap: 8px; padding: 11px 12px; color: var(--soft);
+  background: rgba(var(--tint-rgb), .03); border: 1px solid var(--line); border-radius: 12px;
+  font-size: 14px; font-weight: 600; line-height: 1.3; transition: color .2s, border-color .2s;
+}
+.area-links a:hover { color: var(--accent); border-color: var(--accent-line); }
+.area-links .icon { width: 15px; height: 15px; color: var(--accent); }
+[data-theme="light"] .aside-card, [data-theme="light"] .link-card, [data-theme="light"] .service-links a { box-shadow: 0 6px 24px rgba(15, 40, 80, .06); }
+
+/* Footer with treatments, areas and practice columns */
+.footer-main { grid-template-columns: 1.3fr 1fr .8fr .8fr 1fr; gap: 40px; }
+
+/* Seven nav links: make room on small laptops */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .desktop-nav { gap: 18px; }
+  .header-cta { display: none; }
+}
+@media (max-width: 900px) {
+  .content-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .content-aside { position: static; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .page-hero { padding: 24px 0 44px; }
+  .page-hero h1 { font-size: clamp(30px, 8.4vw, 40px); letter-spacing: -1px; }
+  .breadcrumbs ol { margin-bottom: 20px; }
+  .prose p, .prose li { font-size: 15px; line-height: 1.75; }
+  .prose > section + section { margin-top: 40px; }
+  .area-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prose-portrait { margin-inline: auto; }
+  .footer-main { grid-template-columns: minmax(0, 1fr); }
+  .footer-areas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .footer-areas .footer-title { grid-column: 1 / -1; }
+}
