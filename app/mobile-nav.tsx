@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ThemeToggle from "./theme-toggle";
 
 export default function MobileNav({
   links
@@ -41,7 +40,6 @@ export default function MobileNav({
                 {link.label}<span aria-hidden="true">→</span>
               </a>
             ))}
-            <ThemeToggle variant="segmented" />
           </nav>
         </>
       )}
